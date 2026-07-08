@@ -82,7 +82,7 @@ Codex rebuilds its instruction chain from `AGENTS.md` on every run, including no
 
 **Claude Sonnet 5 route (no setup):** nothing to install - `claude -p --model
 claude-sonnet-5` on the user's own subscription is always available as a
-fallback worker (see fire's `references/glm-routes.md`, Route C). Mention it
+fallback worker (see fire's `references/worker-routes.md`, Route C). Mention it
 only if the user asks, or when Codex auth/quota is the reason mise was re-run.
 
 **GLM-5.2:** skip silently unless `ZAI_API_KEY` or `OPENROUTER_API_KEY` is set in the
@@ -97,7 +97,7 @@ environment, or the user asked about GLM. When it applies:
   `${CLAUDE_PLUGIN_ROOT}/codex/` - the file is self-contained (it carries its own
   `[model_providers.openrouter]` block); if it exists, leave it and say so.
 
-Details and invocations: `${CLAUDE_PLUGIN_ROOT}/skills/fire/references/glm-routes.md`.
+Details and invocations: `${CLAUDE_PLUGIN_ROOT}/skills/fire/references/worker-routes.md`.
 
 ## 6. Routing policy (pick a mode, once per machine)
 

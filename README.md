@@ -202,7 +202,7 @@ but this is dogfooded on macOS.
 ```text
 skills/serve/         the autonomous pipeline: fire, taste, refire, verify, report
 skills/simmer/        the loop: Codex works, Claude judges, until the goal passes
-skills/fire/          delegation skill + ticket template + GLM routes
+skills/fire/          delegation skill + ticket template + worker routes
 skills/taste/         cross-review skill + review prompt template
 skills/refire/        fix skill: confirmed findings become a scoped fix run
 skills/mise/          setup skill
