@@ -104,7 +104,16 @@ for f in $(find skills -name '*.md'); do
 done
 section_ok "cross-file invariants"
 
-# 4. Link sweep ---------------------------------------------------------------
+# 4. Prices freshness ---------------------------------------------------------
+# The price table's honesty is its as-of date; warn when it ages past 90 days.
+asof=$(sed -n 's/.*checked \([0-9-]*\).*/\1/p' skills/receipts/references/prices.md)
+cutoff=$(date -u -d '90 days ago' +%F 2>/dev/null || date -u -v-90d +%F)
+if [ -z "$asof" ]; then err "prices.md must carry its 'checked YYYY-MM-DD' date"
+elif [ "$asof" \< "$cutoff" ]; then warn "prices.md checked $asof - older than 90 days, reverify against its source URLs"
+fi
+section_ok "prices as-of date"
+
+# 5. Link sweep ---------------------------------------------------------------
 # Every receipt cites a URL; dead links rot the receipts. Hard 404/410 fails.
 if [ "${SKIP_LINKS:-}" != 1 ]; then
   for u in $(grep -rhoE 'https?://[^) >"`]+' README.md docs/design.md | sed 's/[.,;]$//' | sort -u); do
