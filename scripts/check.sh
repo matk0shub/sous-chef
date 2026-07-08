@@ -66,6 +66,13 @@ ANCHOR='$(git rev-parse --short HEAD)+$(idx=$(mktemp -u); GIT_INDEX_FILE=$idx gi
 must_contain skills/taste/SKILL.md  "$ANCHOR" "taste writes the anchor refire recomputes"
 must_contain skills/refire/SKILL.md "$ANCHOR" "refire recomputes the anchor taste writes"
 
+# Every default-profile invocation pins auth (env -u) on the same line - dropping
+# the unset silently switches that run to per-token billing.
+AUTH='env -u CODEX_API_KEY -u CODEX_ACCESS_TOKEN codex exec --profile sous-chef'
+for s in fire taste mise; do
+  must_contain "skills/$s/SKILL.md" "$AUTH" "default-profile invocation must pin auth on the same line"
+done
+
 # Every backgrounded worker invocation carries the no-nested-backgrounding rule.
 for f in $(grep -rl 'run_in_background: true' skills/); do
   grep -q 'nohup' "$f" || err "$f backgrounds a worker but drops the no-&/nohup/disown rule"
