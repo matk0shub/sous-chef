@@ -57,6 +57,11 @@ must_contain skills/refire/SKILL.md "$ANCHOR" "refire recomputes the anchor tast
 for f in $(grep -rl 'run_in_background: true' skills/); do
   grep -q 'nohup' "$f" || err "$f backgrounds a worker but drops the no-&/nohup/disown rule"
 done
+# The discovery loop above only sees files carrying the literal annotation; refire
+# and simmer background workers by prose cross-reference and slipped through (#9).
+for f in skills/refire/SKILL.md skills/simmer/SKILL.md; do
+  grep -q 'nohup' "$f" || err "$f backgrounds a worker; the no-&/nohup/disown rule must ride along (incident #5)"
+done
 
 # One ledger line schema, defined once (fire); each writer names its own skill tag.
 n=$(grep -rlF '{"ts":' skills/ | wc -l | tr -d ' ')

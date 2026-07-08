@@ -65,9 +65,11 @@ Write `$JOB/ticket.md` with the fire template's XML blocks, specialized:
 
 ## Firing and plating
 
-Identical to fire, backgrounding rule included: backgrounded run from the repo root
-using the resolved worker's invocation from fire, announce it in one line (what, which model, expected minutes, log path,
-cancel offer), no polling. Fire's ledger line applies too, with `"skill":"refire"`.
+Identical to fire: backgrounded run from the repo root using the resolved worker's
+invocation, announce it in one line (what, which model, expected minutes, log path,
+cancel offer), no polling. Same backgrounding rule as fire - never `&`, `nohup`, or
+`disown` inside the command, or the harness reports false completion while the
+worker keeps running. Fire's ledger line applies too, with `"skill":"refire"`.
 
 At plating, in addition to fire's outcome checks (exit code, result file present,
 sandbox banner):
