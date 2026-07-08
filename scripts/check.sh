@@ -48,6 +48,10 @@ must_contain skills/serve/SKILL.md  'baseline:' "taste's post-fire scope reads s
 must_contain skills/taste/SKILL.md  'tree:'     "refire's preflight reads findings.md's tree: anchor"
 must_contain skills/refire/SKILL.md '--with'    "serve promises --with applies to refire too"
 
+# The worker roster drifted to Codex-only once (issue #9); pin the tagline exactly.
+must_contain AGENTS.md 'Codex CLI (GPT-5.5), Claude Sonnet 5, or GLM-5.2 implements' \
+  "the tagline must name all three workers - roster drift (issue #9)"
+
 # The taste/refire tree anchor is one recipe, spelled identically on both sides.
 ANCHOR='$(git rev-parse --short HEAD)+$(idx=$(mktemp -u); GIT_INDEX_FILE=$idx git add -A && GIT_INDEX_FILE=$idx git write-tree | cut -c1-12)'
 must_contain skills/taste/SKILL.md  "$ANCHOR" "taste writes the anchor refire recomputes"
