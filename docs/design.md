@@ -368,7 +368,7 @@ doc, or a measured comparison - collected via a multi-source research sweep on
   post (by Jiayuan Zhang, `multica-ai/andrej-karpathy-skills`), not his file - worth
   knowing before citing it as gospel.
 
-## CLAUDE.md philosophy (why `templates/CLAUDE.global.example.md` is ~50 lines)
+## CLAUDE.md philosophy (why `templates/CLAUDE.global.example.md` stays slim)
 
 - Official guidance: "target under 200 lines per CLAUDE.md file"; keep facts, move
   procedures to skills, move guarantees to hooks; per-line deletion test: "Would

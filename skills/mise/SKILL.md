@@ -119,9 +119,9 @@ AskUserQuestion round:
 Manual appends `${CLAUDE_PLUGIN_ROOT}/templates/CLAUDE.routing-manual.md`; autonomous
 appends `${CLAUDE_PLUGIN_ROOT}/templates/CLAUDE.routing-auto.md`. If the user has no
 global `CLAUDE.md` at all, offer `${CLAUDE_PLUGIN_ROOT}/templates/CLAUDE.global.example.md`
-as the slim starting point - and if the pick was autonomous, swap its manual routing
-block for the autonomous template so the installed mode matches the answer. Its
-Environment section is placeholder text they must edit to match their machine.
+as the slim starting point - it carries no routing block, just a placeholder comment
+the chosen template replaces. Its Environment section is placeholder text they must
+edit to match their machine.
 
 If the autonomous block was installed, run the follow-ups:
 - Ask before adding `Bash(env -u CODEX_API_KEY -u CODEX_ACCESS_TOKEN codex exec*)` to

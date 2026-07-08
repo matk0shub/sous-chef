@@ -56,6 +56,11 @@ must_contain skills/refire/SKILL.md '--with'    "serve promises --with applies t
 must_contain AGENTS.md 'Codex CLI (GPT-5.5), Claude Sonnet 5, or GLM-5.2 implements' \
   "the tagline must name all three workers - roster drift (issue #9)"
 
+# Routing blocks live in exactly two canonical templates (manual, auto). The global
+# example carries only a placeholder comment; mise appends/replaces with the template.
+grep -q '^## Division of labor' templates/CLAUDE.global.example.md \
+  && err "the global example embeds a routing block - mise appends the canonical template"
+
 # The taste/refire tree anchor is one recipe, spelled identically on both sides.
 ANCHOR='$(git rev-parse --short HEAD)+$(idx=$(mktemp -u); GIT_INDEX_FILE=$idx git add -A && GIT_INDEX_FILE=$idx git write-tree | cut -c1-12)'
 must_contain skills/taste/SKILL.md  "$ANCHOR" "taste writes the anchor refire recomputes"
