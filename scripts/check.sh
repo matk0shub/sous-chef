@@ -48,6 +48,7 @@ must_contain() { # file fixed-string reason
 must_contain skills/serve/SKILL.md  'started:'  "the receipt template reads state.md's started: for wallclock"
 must_contain skills/simmer/SKILL.md 'started:'  "the receipt template reads loop.md's started: for wallclock"
 must_contain skills/serve/SKILL.md  'findings:' "refire (via serve) reads state.md's findings: line"
+must_contain skills/serve/SKILL.md  'worker:'   "refire's preflight reads state.md's worker: line"
 must_contain skills/serve/SKILL.md  'baseline:' "taste's post-fire scope reads state.md's baseline: line"
 must_contain skills/taste/SKILL.md  'tree:'     "refire's preflight reads findings.md's tree: anchor"
 must_contain skills/refire/SKILL.md '--with'    "serve promises --with applies to refire too"
