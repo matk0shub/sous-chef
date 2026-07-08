@@ -281,6 +281,42 @@ doc, or a measured comparison - collected via a multi-source research sweep on
   ([paseo#1670](https://github.com/getpaseo/paseo/issues/1670)). Revisit when a real
   CLI ships.
 
+## Why a Sonnet 5 subscription route (Route C)
+
+- **The fallback moment is quota exhaustion.** Codex quota errors surface mid-serve
+  as exec exit 1 with "You've hit your usage limit" in the stream (receipted in the
+  auth section above), and the plan's 5-hour reset stalls a line that is otherwise
+  green. Route C exists for that moment: the ticket is already written, and `claude`
+  is already installed and authenticated on any machine running this plugin - a
+  second implementer with zero extra setup or keys.
+  ([sous-chef#4](https://github.com/tomascupr/sous-chef/pull/4))
+- **Headless `claude -p` offers the same contract surface as `codex exec`**: prompt
+  on stdin, final message on stdout (so `$JOB/result.md` plays the
+  `--output-last-message` role), exit code for the outcome check
+  ([headless docs](https://code.claude.com/docs/en/headless)). `--strict-mcp-config`
+  keeps the user's global MCP servers out of the worker
+  ([CLI reference](https://code.claude.com/docs/en/cli-reference)); global hooks,
+  plugins, and the user's global CLAUDE.md still load - including this plugin's own
+  routing block - which is why the ticket opens with "Implement directly; do not
+  delegate." `--bare` would strip those too but never reads OAuth/keychain auth, so
+  it cannot run on the subscription (first-party verification during Route C's field
+  test, 2026-07-08, [#4](https://github.com/tomascupr/sous-chef/pull/4)).
+- **No OS sandbox under `--dangerously-skip-permissions`** - unlike the Codex routes'
+  process-level `workspace-write`. The route's doc says to treat it like Codex's
+  `danger-full-access`: trusted repos or a branch/worktree only. Same honest caveat,
+  and same reason, as GLM Route A.
+- **Quota economics.** The worker shares the orchestrator's Anthropic subscription,
+  but Sonnet 5 list-prices at $3/$15 per MTok vs Fable 5's $10/$50
+  ([pricing](https://platform.claude.com/docs/en/about-claude/pricing)), so
+  implementation bulk drains the shared quota far slower than Fable-tier tokens
+  would. No published benchmark comparison exists for this route, so its receipts
+  omit the "10-20x" line (prices.md's rule), and `claude -p` emits no token summary,
+  so the ledger skips these runs.
+- **Cross-lineage disclosure.** Keep Codex as the taster when its quota recovers -
+  Sonnet implements, GPT-5.5 reviews. If both implementer and reviewer are Anthropic
+  models, the report says so: the same-lineage disclosure rule from
+  [issue #1](https://github.com/tomascupr/sous-chef/issues/1).
+
 ## Why `/simmer` is shaped the way it is (loop engineering)
 
 - The trend: Boris Cherny (creator of Claude Code), June 2026 - "I don't prompt Claude
