@@ -26,13 +26,17 @@ fi
 mark=$fail
 
 # 2. Skill frontmatter --------------------------------------------------------
-# CLAUDE.md rule: no ": " inside a description - YAML plain scalars break on it.
+# CLAUDE.md rules: no ": " inside a description (YAML plain scalars break on it),
+# under ~350 chars (always-on context), and the name must match the directory.
 for f in skills/*/SKILL.md; do
   desc=$(sed -n 's/^description: //p' "$f")
   [ -n "$desc" ] || { err "$f: no description in frontmatter"; continue; }
   case $desc in
     *": "*) err "$f: ': ' inside description breaks YAML plain scalars - use ' - '" ;;
   esac
+  [ "${#desc}" -le 350 ] || err "$f: description ${#desc} chars - over the ~350 always-on budget"
+  name=$(sed -n 's/^name: //p' "$f")
+  [ "$name" = "$(basename "$(dirname "$f")")" ] || err "$f: frontmatter name '$name' != skill directory"
 done
 section_ok "skill frontmatter"
 
