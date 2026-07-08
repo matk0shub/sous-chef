@@ -26,7 +26,10 @@ actually gone.
 Same as fire, and for the same reasons:
 
 1. Git repo with at least one commit (`git rev-parse HEAD`).
-2. `test -f ~/.codex/sous-chef.config.toml`; missing means stop and offer
+2. The resolved worker's route preflight - resolve the worker (a leading
+   `--with <worker>` or, inside a serve, state.md's `worker:` line; default Codex),
+   then run that route's preflight from fire's `--with` table. Default route:
+   `test -f ~/.codex/sous-chef.config.toml`; missing means stop and offer
    `/sous-chef:mise` (Codex silently ignores a missing profile).
 3. Mint a fresh job dir: `JOB=$(mktemp -d "$SCRATCHPAD/refire-XXXXXX")`
    (`$SCRATCHPAD` is your session scratchpad directory; substitute its absolute path).
@@ -62,8 +65,8 @@ Write `$JOB/ticket.md` with the fire template's XML blocks, specialized:
 
 ## Firing and plating
 
-Identical to fire, backgrounding rule included: backgrounded profiled run from the
-repo root, announce it in one line (what, which model, expected minutes, log path,
+Identical to fire, backgrounding rule included: backgrounded run from the repo root
+using the resolved worker's invocation from fire, announce it in one line (what, which model, expected minutes, log path,
 cancel offer), no polling. Fire's ledger line applies too, with `"skill":"refire"`.
 
 At plating, in addition to fire's outcome checks (exit code, result file present,
