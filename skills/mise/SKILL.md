@@ -84,7 +84,7 @@ Codex rebuilds its instruction chain from `AGENTS.md` on every run, including no
 
 **Claude Sonnet 5 route (no setup):** nothing to install - `claude -p --model
 claude-sonnet-5` on the user's own subscription is always available as a
-fallback worker (see fire's `references/glm-routes.md`, Route C). Mention it
+fallback worker (see fire's `references/worker-routes.md`, Route C). Mention it
 only if the user asks, or when Codex auth/quota is the reason mise was re-run.
 
 **GLM-5.2:** skip silently unless `ZAI_API_KEY` or `OPENROUTER_API_KEY` is set in the
@@ -99,7 +99,7 @@ environment, or the user asked about GLM. When it applies:
   `${CLAUDE_PLUGIN_ROOT}/codex/` - the file is self-contained (it carries its own
   `[model_providers.openrouter]` block); if it exists, leave it and say so.
 
-Details and invocations: `${CLAUDE_PLUGIN_ROOT}/skills/fire/references/glm-routes.md`.
+Details and invocations: `${CLAUDE_PLUGIN_ROOT}/skills/fire/references/worker-routes.md`.
 
 ## 6. Routing policy (pick a mode, once per machine)
 
@@ -121,9 +121,9 @@ AskUserQuestion round:
 Manual appends `${CLAUDE_PLUGIN_ROOT}/templates/CLAUDE.routing-manual.md`; autonomous
 appends `${CLAUDE_PLUGIN_ROOT}/templates/CLAUDE.routing-auto.md`. If the user has no
 global `CLAUDE.md` at all, offer `${CLAUDE_PLUGIN_ROOT}/templates/CLAUDE.global.example.md`
-as the slim starting point - and if the pick was autonomous, swap its manual routing
-block for the autonomous template so the installed mode matches the answer. Its
-Environment section is placeholder text they must edit to match their machine.
+as the slim starting point - it carries no routing block, just a placeholder comment
+the chosen template replaces. Its Environment section is placeholder text they must
+edit to match their machine.
 
 If the autonomous block was installed, run the follow-ups:
 - Ask before adding `Bash(env -u CODEX_API_KEY -u CODEX_ACCESS_TOKEN codex exec*)` to

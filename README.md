@@ -15,7 +15,7 @@ per orchestration round trip, and two mid-tier subscriptions often beat one top-
 
 ## What it looks like
 
-![One /sous-chef:serve command in: Fable 5 plans, delegates to Codex or GLM, reviews the diff, validates findings, re-runs the checks itself, and plates a verified result. The worker never grades its own homework.](docs/sous-chef-flow.png)
+![One /sous-chef:serve command in: Fable 5 plans, delegates to Codex, Sonnet, or GLM, reviews the diff, validates findings, re-runs the checks itself, and plates a verified result. The worker never grades its own homework.](docs/sous-chef-flow.png)
 
 Codex saying "tests pass" is a sentence; `pnpm test` output is a fact - Claude
 re-runs everything itself.
@@ -146,8 +146,10 @@ auto-refresh even mid-run, and fire unsets the two env vars (`CODEX_API_KEY`,
 Delegation overhead is ~5-7k Claude tokens per round trip, which is why small tasks
 stay with Claude.
 
-**How do I see what I'm saving?** Every delegated run reports the worker's token
-count from the job log and appends one JSON line to `~/.sous-chef/ledger.jsonl`.
+**How do I see what I'm saving?** Every delegated Codex run reports the worker's
+token count from the job log and appends one JSON line to
+`~/.sous-chef/ledger.jsonl`; the `claude -p` worker routes (Sonnet Route C, GLM
+Route A) emit no token summary, so nothing lands in the ledger for those runs.
 `/mise` prints the running tab (jobs to date, tokens kept off Claude), or sum it
 yourself:
 `jq -s '{jobs: length, tokens: (map(.tokens) | add)}' ~/.sous-chef/ledger.jsonl`.
@@ -203,7 +205,7 @@ but this is dogfooded on macOS.
 ```text
 skills/serve/         the autonomous pipeline: fire, taste, refire, verify, report
 skills/simmer/        the loop: Codex works, Claude judges, until the goal passes
-skills/fire/          delegation skill + ticket template + GLM routes
+skills/fire/          delegation skill + ticket template + worker routes
 skills/taste/         cross-review skill + review prompt template
 skills/refire/        fix skill: confirmed findings become a scoped fix run
 skills/mise/          setup skill
@@ -224,6 +226,8 @@ have created (remove by hand if you're done with them):
   `~/.sous-chef/ledger.jsonl` (the running tab)
 - a "Division of labor (sous-chef, ...)" routing block (manual or autonomous variant)
   appended to `~/.claude/CLAUDE.md`
+- a `Bash(env -u CODEX_API_KEY -u CODEX_ACCESS_TOKEN codex exec*)` allow rule in
+  `~/.claude/settings.json` (autonomous-routing setup only)
 - an `AGENTS.md` scaffold and/or `@AGENTS.md` import line in repos you set up (these
   are yours now - they're useful regardless of the plugin)
 - a `.sous-chef/` directory (run receipts, and loop state after a simmer) in repos
