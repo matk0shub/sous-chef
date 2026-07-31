@@ -58,7 +58,7 @@ rest as the task description. Workers:
 
 | `--with` | Worker | Route |
 |---|---|---|
-| *(absent)* / `codex` | GPT-5.5 via Codex CLI | the default invocation below |
+| *(absent)* / `codex` | GPT-5.6 via Codex CLI | the default invocation below |
 | `sonnet` | Claude Sonnet 5, user's own subscription | `references/worker-routes.md` Route C |
 | `glm` | GLM-5.2 | `references/worker-routes.md` Route A or B, whichever is installed |
 

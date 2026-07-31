@@ -1,6 +1,6 @@
 # Alternate worker delegation routes
 
-Ways to route a fired ticket to a worker other than the default GPT-5.5:
+Ways to route a fired ticket to a worker other than the default GPT-5.6:
 two GLM-5.2 routes, and a no-extra-key Claude route (Sonnet 5). `/sous-chef:mise`
 configures one (or both); fire uses whichever is installed. The ticket, the
 announce-to-user step, and the per-job directory (`$JOB`) are identical to a
@@ -90,7 +90,7 @@ claude -p --model claude-sonnet-5 --dangerously-skip-permissions --strict-mcp-co
 - Quota is shared with the orchestrator (one Anthropic subscription), but
   Sonnet 5 drains it far slower than Opus/Fable-tier orchestration does.
 - Cross-model review: when Codex quota recovers, keep Codex as the taster -
-  Sonnet implements, GPT-5.5 reviews, the head chef orchestrates. If both
+  Sonnet implements, GPT-5.6 reviews, the head chef orchestrates. If both
   worker and reviewer are Anthropic models, say so in the report (the
   cross-lineage value of the taste is reduced).
 - Honest caveat, same as route A: `--dangerously-skip-permissions` has no OS

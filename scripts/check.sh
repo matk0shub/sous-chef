@@ -54,7 +54,7 @@ must_contain skills/taste/SKILL.md  'tree:'     "refire's preflight reads findin
 must_contain skills/refire/SKILL.md '--with'    "serve promises --with applies to refire too"
 
 # The worker roster drifted to Codex-only once (issue #9); pin the tagline exactly.
-must_contain AGENTS.md 'Codex CLI (GPT-5.5), Claude Sonnet 5, or GLM-5.2 implements' \
+must_contain AGENTS.md 'Codex CLI (GPT-5.6), Claude Sonnet 5, or GLM-5.2 implements' \
   "the tagline must name all three workers - roster drift (issue #9)"
 
 # Routing blocks live in exactly two canonical templates (manual, auto). The global

@@ -1,7 +1,7 @@
 # sous-chef
 
 A Claude Code plugin: Claude (Fable 5) orchestrates and reviews;
-Codex CLI (GPT-5.5), Claude Sonnet 5, or GLM-5.2 implements. This repo is the plugin
+Codex CLI (GPT-5.6), Claude Sonnet 5, or GLM-5.2 implements. This repo is the plugin
 itself - there is no build step and no code to
 compile; everything is markdown, JSON, and TOML.
 
